@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>WatchList</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 text-gray-800 min-h-screen flex flex-col">
+
+    <div class="flex-grow">
+        
+        <!-- HEADER -->
+        <header class="bg-white shadow flex justify-between items-center px-6 py-4">
+          <h1 class="text-xl font-bold text-violet-600">WatchList</h1>
+        
+          <button onclick="handleAddClick()"
+            class="bg-violet-600 text-white px-4 py-2 rounded-lg">
+            + Add
+          </button>
+        </header>
+        
+        <!-- HERO -->
+        <section class="max-w-8xl mx-auto px-6 py-12">
+
+  <div class="grid md:grid-cols-2 gap-10 items-center">
+
+    <!-- LEFT CONTENT -->
+    <div>
+
+      <!-- <p class="text-sm text-gray-500 mb-3">
+        WatchList Dashboard
+      </p> -->
+
+      <h1 class="text-4xl font-bold leading-tight mb-4">
+        Track your <br> favorite movies.
+      </h1>
+
+      <p class="text-gray-500 mb-6">
+        Organize what you're watching, completed, and planning — all in one place.
+      </p>
+
+      <div class="flex gap-4 mb-6">
+        <button onclick="handleAddClick()"
+          class="bg-violet-600 text-white px-4 py-2 rounded-lg">
+          Add Movie
+        </button>
+
+        <button
+          class="border border-black px-5 py-2 rounded-lg">
+          Explore
+        </button>
+      </div>
+
+
+    </div>
+
+    <!-- RIGHT IMAGE -->
+    <div>
+      <img 
+        src="https://i.pinimg.com/736x/52/a7/eb/52a7eb48580b8ae445ec2c0c93f5c569.jpg"
+        alt="Movie setup"
+        class="rounded-2xl shadow-lg w-full object-cover h-[350px]"
+      >
+    </div>
+
+  </div>
+
+        </section>
+
+        <!-- ABOUT SECTION -->
+<section class="max-w-8xl mx-auto px-6 py-12">
+
+  <div class="grid md:grid-cols-2 gap-10 items-center">
+
+    <!-- LEFT TEXT -->
+    <div>
+      <h2 class="text-2xl font-bold mb-4">
+        About WatchList
+      </h2>
+
+      <p class="text-gray-600 mb-4">
+        WatchList helps you organize your movies and series in one place. 
+        Track what you're currently watching, mark what you've completed, 
+        and plan what to watch next — all with a simple and clean interface.
+      </p>
+
+      <p class="text-gray-500">
+        Built for simplicity and productivity, WatchList makes managing your 
+        entertainment easy and enjoyable.
+      </p>
+    </div>
+
+    <!-- RIGHT FEATURES -->
+    <div class="grid grid-cols-2 gap-4">
+
+      <div class="bg-white p-4 rounded-lg shadow text-center">
+        <h3 class="font-semibold">🎬 Track Movies</h3>
+        <p class="text-sm text-gray-500 mt-2">
+          Keep all your movies in one place
+        </p>
+      </div>
+
+      <div class="bg-white p-4 rounded-lg shadow text-center">
+        <h3 class="font-semibold">📊 Organized View</h3>
+        <p class="text-sm text-gray-500 mt-2">
+          Categorize by status easily
+        </p>
+      </div>
+
+      <div class="bg-white p-4 rounded-lg shadow text-center">
+        <h3 class="font-semibold">🏷️ Add Tags</h3>
+        <p class="text-sm text-gray-500 mt-2">
+          Use chips to organize better
+        </p>
+      </div>
+
+      <div class="bg-white p-4 rounded-lg shadow text-center">
+        <h3 class="font-semibold">⚡ Fast & Simple</h3>
+        <p class="text-sm text-gray-500 mt-2">
+          No clutter, just what you need
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+        
+        <!-- LIST -->
+        <main class="max-w-6xl mx-auto p-6">
+                
+            
+            <!-- STATS CARDS -->
+            <div class="grid md:grid-cols-4 gap-4 mb-8">
+
+            <!-- TOTAL -->
+            <div class="bg-gradient-to-r from-purple-300 to-purple-400 p-4 rounded-xl shadow text-white">
+                <p class="text-sm opacity-80">Total Movies</p>
+                <h3 id="totalCount" class="text-2xl font-bold mt-2">0</h3>
+                <p class="text-xs mt-1 opacity-70">Your watchlist size</p>
+            </div>
+
+            <!-- WATCHING -->
+            <div class="bg-gradient-to-r from-blue-300 to-blue-400 p-4 rounded-xl shadow text-white">
+                <p class="text-sm opacity-80">Watching</p>
+                <h3 id="watchingCount" class="text-2xl font-bold mt-2">0</h3>
+                <p class="text-xs mt-1 opacity-70">Currently watching</p>
+            </div>
+
+            <!-- COMPLETED -->
+            <div class="bg-gradient-to-r from-green-300 to-green-400 p-4 rounded-xl shadow text-white">
+                <p class="text-sm opacity-80">Completed</p>
+                <h3 id="completedCount" class="text-2xl font-bold mt-2">0</h3>
+                <p class="text-xs mt-1 opacity-70">Finished movies</p>
+            </div>
+
+            <!-- PLAN -->
+            <div class="bg-gradient-to-r from-orange-300 to-orange-400 p-4 rounded-xl shadow text-white">
+                <p class="text-sm opacity-80">Plan to Watch</p>
+                <h3 id="plannedCount" class="text-2xl font-bold mt-2">0</h3>
+                <p class="text-xs mt-1 opacity-70">Upcoming list</p>
+            </div>
+
+            </div>
+                    
+          <div class="grid md:grid-cols-3 gap-6">
+        
+            <!-- WATCHING -->
+            <div>
+              <h2 class="font-semibold mb-3">Watching</h2>
+              <div id="watchingList" class="space-y-3"></div>
+            </div>
+        
+            <!-- COMPLETED -->
+            <div>
+              <h2 class="font-semibold mb-3">Completed</h2>
+              <div id="completedList" class="space-y-3"></div>
+            </div>
+        
+            <!-- PLAN -->
+            <div>
+              <h2 class="font-semibold mb-3">Plan to Watch</h2>
+              <div id="plannedList" class="space-y-3"></div>
+            </div>
+        
+          </div>
+        
+        </main>
+        
+        
+        <!-- MODAL -->
+        <div id="modal" class="fixed inset-0 bg-black/40 hidden flex justify-center items-center">
+        
+          <div class="bg-white p-6 rounded-lg w-80">
+        
+            <h2 id="modalTitle" class="text-lg font-bold mb-4">Add Movie</h2>
+
+            <input id="image" type="text" placeholder="Image URL" class="w-full p-2 mb-2 border rounded">
+        
+            <input id="title" type="text" class="w-full p-2 mb-2 border rounded" placeholder="Title">
+        
+            <input id="genre" type="text" class="w-full p-2 mb-2 border rounded" placeholder="Genre">
+        
+            <select id="status" class="w-full p-2 mb-3 border rounded">
+              <option>Watching</option>
+              <option>Completed</option>
+              <option>Plan to Watch</option>
+            </select>
+
+            <div class="mb-3">
+            <label class="text-sm text-gray-600">Tags</label>
+
+            <div id="chipsContainer" class="flex flex-wrap gap-2 mt-2"></div>
+
+            <input id="chipInput" type="text" placeholder="Type tag and press Enter"
+                class="w-full p-2 mt-2 border rounded">
+            </div>
+        
+            <div class="flex justify-between">
+              <button onclick="closeModal()" class="bg-gray-400 px-3 py-1 rounded">
+                Cancel
+              </button>
+        
+              <button onclick="addItem()" class="bg-violet-600 text-white px-3 py-1 rounded">
+                Save
+              </button>
+            </div>
+        
+          </div>
+        </div>
+    </div>
+
+
+<footer class="bg-white border-t mt-10">
+
+  <div class=" mx-auto px-6 py-8">
+
+    <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+
+      <!-- LEFT -->
+      <div class="text-center md:text-left">
+        <h2 class="text-lg font-bold text-violet-600">WatchList</h2>
+        <p class="text-sm text-gray-500 mt-1">
+          Track your movies, organize your watchlist.
+        </p>
+      </div>
+
+      <!-- CENTER -->
+      <!-- <div class="flex gap-6 text-sm  text-gray-600 ">
+        <a href="#" class="hover:text-violet-600">Home</a>
+        <a href="#" class="hover:text-violet-600">Watchlist</a>
+        <a href="#" class="hover:text-violet-600">About</a>
+      </div> -->
+
+      <!-- RIGHT -->
+      <div class="text-center text-xs text-gray-400 mt-6">
+      © 2026 WatchList. All rights reserved.
+    </div>
+
+    
+  </div>
+
+</footer>
+
+<!-- JS -->
+<script>
+
+/* =========================
+   GLOBAL STATE
+========================= */
+
+// Get data from localStorage or initialize empty
+let data = JSON.parse(localStorage.getItem("watchlist")) || [];
+
+// Track edit mode
+let editIndex = null;
+
+// Store chips (tags)
+let chips = [];
+
+// Input reference
+const chipInput = document.getElementById("chipInput");
+
+
+/* =========================
+   LOCAL STORAGE
+========================= */
+
+// Save data to localStorage
+function saveData() {
+  localStorage.setItem("watchlist", JSON.stringify(data));
+}
+
+
+/* =========================
+   MODAL CONTROL
+========================= */
+
+// Open modal
+function openModal() {
+  document.getElementById("modal").classList.remove("hidden");
+}
+
+// Close modal + reset form
+function closeModal() {
+  document.getElementById("modal").classList.add("hidden");
+
+  // Reset inputs
+  document.getElementById("image").value =""
+  document.getElementById("title").value = "";
+  document.getElementById("genre").value = "";
+  document.getElementById("status").value = "Watching";
+
+  // Reset chips + edit state
+  chips = [];
+  renderChips();
+  editIndex = null;
+
+  document.getElementById("modalTitle").innerText = "Add Movie";
+}
+
+
+/* =========================
+   ADD BUTTON CLICK
+========================= */
+
+function handleAddClick() {
+  // Reset everything for fresh entry
+  closeModal();
+  openModal();
+}
+
+
+/* =========================
+   CHIP (TAG) SYSTEM
+========================= */
+
+// Add chip on Enter key
+chipInput.addEventListener("keypress", function (e) {
+  if (e.key === "Enter") {
+    e.preventDefault();
+
+    let value = chipInput.value.trim();
+
+    // Avoid empty & duplicate chips
+    if (value && !chips.includes(value)) {
+      chips.push(value);
+      renderChips();
+    }
+
+    chipInput.value = "";
+  }
+});
+
+// Render chips UI
+function renderChips() {
+  let container = document.getElementById("chipsContainer");
+  container.innerHTML = "";
+
+  chips.forEach((chip, index) => {
+    container.innerHTML += `
+      <span class="bg-violet-100 text-violet-600 px-2 py-1 rounded-full text-sm flex items-center gap-1">
+        ${chip}
+        <button onclick="removeChip(${index})" class="text-xs">✕</button>
+      </span>
+    `;
+  });
+}
+
+// Remove chip
+function removeChip(index) {
+  chips.splice(index, 1);
+  renderChips();
+}
+
+
+/* =========================
+   ADD / UPDATE MOVIE
+========================= */
+
+function addItem() {
+
+  let title = document.getElementById("title").value.trim();
+  let genre = document.getElementById("genre").value.trim();
+  let status = document.getElementById("status").value;
+  let image = document.getElementById("image").value;
+
+  
+
+  // Validation
+  if (!title) {
+    alert("Enter title");
+    return;
+  }
+
+  // Create a copy of chips (important fix)
+  let chipsCopy = [...chips];
+
+  if (editIndex === null) {
+    // ADD
+    data.push({ title, genre, status, chips: chipsCopy, image });
+  } else {
+    // UPDATE
+    data[editIndex] = { title, genre, status, chips: chipsCopy, image};
+    editIndex = null;
+  }
+
+  saveData();
+  displayItems();
+  updateStats();
+
+  closeModal(); // Close after save
+}
+
+
+/* =========================
+   DELETE MOVIE
+========================= */
+
+function deleteItem(index) {
+  data.splice(index, 1);
+  saveData();
+  displayItems();
+  updateStats();
+}
+
+
+/* =========================
+   DISPLAY MOVIES (3 COLUMNS)
+========================= */
+
+function displayItems() {
+
+  let watching = document.getElementById("watchingList");
+  let completed = document.getElementById("completedList");
+  let planned = document.getElementById("plannedList");
+
+  // Clear existing content
+  watching.innerHTML = "";
+  completed.innerHTML = "";
+  planned.innerHTML = "";
+
+  data.forEach((item, index) => {
+
+let card = `
+  <div class="bg-white p-3 rounded-xl shadow flex items-center justify-between gap-3">
+
+    <!-- LEFT -->
+    <div class="flex items-center gap-3">
+
+      <img src="${item.image}" onerror="this.src='https://picsum.photos/60'"
+     class="w-16 h-16 rounded-lg object-cover" />
+
+      <div>
+        <h3 class="font-semibold">${item.title}</h3>
+
+        <p class="text-sm text-gray-500">
+          ${item.genre} | ${item.status}
+        </p>
+
+        <!-- Chips -->
+        <div class="flex gap-2 mt-1 flex-wrap">
+          ${(item.chips || []).map(chip => `
+            <span class="bg-gray-200 px-2 py-1 text-xs rounded-full">
+              ${chip}
+            </span>
+          `).join("")}
+        </div>
+
+      </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="text-right">
+    
+
+      <div>
+        <button onclick="editItem(${index})" class="text-blue-500 mr-2">
+          Edit
+        </button>
+        <button onclick="deleteItem(${index})" class="text-red-500">
+          Delete
+        </button>
+      </div>
+    </div>
+
+  </div>
+`;
+
+    // Categorize into columns
+    if (item.status === "Watching") {
+      watching.innerHTML += card;
+    } 
+    else if (item.status === "Completed") {
+      completed.innerHTML += card;
+    } 
+    else {
+      planned.innerHTML += card;
+    }
+
+  });
+}
+
+
+/* =========================
+   EDIT MOVIE
+========================= */
+
+function editItem(index) {
+
+  let item = data[index];
+
+  // Fill form with existing values
+  document.getElementById("title").value = item.title;
+  document.getElementById("genre").value = item.genre;
+  document.getElementById("status").value = item.status;
+  document.getElementById("image").value = item.image || "";
+
+  // Load chips
+  chips = [...(item.chips || [])];
+  renderChips();
+
+  // Set edit mode
+  editIndex = index;
+
+  // Update modal title
+  document.getElementById("modalTitle").innerText = "Edit Movie";
+
+  openModal();
+}
+
+
+/* =========================
+   STATS (DASHBOARD)
+========================= */
+
+function updateStats() {
+
+  let watching = data.filter(i => i.status === "Watching").length;
+  let completed = data.filter(i => i.status === "Completed").length;
+  let planned = data.filter(i => i.status === "Plan to Watch").length;
+
+  document.getElementById("watchingCount").innerText = watching;
+  document.getElementById("completedCount").innerText = completed;
+  document.getElementById("plannedCount").innerText = planned;
+  document.getElementById("totalCount").innerText = data.length;
+}
+
+
+/* =========================
+   INIT APP
+========================= */
+
+displayItems();
+updateStats();
+
+</script>
+
+</body>
+</html>
